@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мудрые мысли | Цитаты великих людей</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Georgia', serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f9f9f9;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            padding: 30px;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            color: #7f8c8d;
+            font-style: italic;
+        }
+        
+        /* Навигация */
+        nav {
+            margin-bottom: 30px;
+        }
+        
+        .nav-menu {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .nav-item {
+            margin: 0 5px;
+        }
+        
+        .nav-link {
+            display: block;
+            padding: 10px 20px;
+            background: #ecf0f1;
+            color: #2c3e50;
+            text-decoration: none;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            font-family: 'Georgia', serif;
+        }
+        
+        .nav-link:hover, .nav-link.active {
+            background: #3498db;
+            color: white;
+        }
+        
+        /* Страницы */
+        .page {
+            display: none;
+        }
+        
+        .page.active {
+            display: block;
+        }
+        
+        /* Стили для главной страницы */
+        .quote-container {
+            margin-bottom: 40px;
+            padding: 30px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border-left: 4px solid #3498db;
+            transition: all 0.3s ease;
+        }
+        
+        .quote-container:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .quote-text {
+            font-size: 1.4rem;
+            line-height: 1.8;
+            margin-bottom: 20px;
+            color: #2c3e50;
+        }
+        
+        .quote-author {
+            text-align: right;
+            font-size: 1.1rem;
+            color: #7f8c8d;
+            font-style: italic;
+        }
+        
+        .author-info {
+            margin-top: 5px;
+            font-size: 0.9rem;
+            color: #95a5a6;
+        }
+        
+        .categories {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 30px;
+            justify-content: center;
+        }
+        
+        .category-btn {
+            padding: 8px 16px;
+            background: #ecf0f1;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Georgia', serif;
+        }
+        
+        .category-btn:hover, .category-btn.active {
+            background: #3498db;
+            color: white;
+        }
+        
+        .new-quote-btn {
+            display: block;
+            margin: 0 auto 30px;
+            padding: 12px 24px;
+            background: #2c3e50;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-family: 'Georgia', serif;
+            font-size: 1rem;
+            transition: background 0.3s ease;
+        }
+        
+        .new-quote-btn:hover {
+            background: #3498db;
+        }
+        
+        /* Стили для страницы "О цитатах" */
+        .info-section {
+            margin: 30px 0;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+        
+        .info-section h2 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 10px;
+        }
+        
+        .fact-item {
+            margin-bottom: 15px;
+            padding-left: 20px;
+            border-left: 3px solid #3498db;
+        }
+        
+        .fact-title {
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        
+        .author-details {
+            margin-top: 15px;
+            font-size: 0.9rem;
+        }
+        
+        /* Стили для страницы "Авторы" */
+        .authors-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .author-card {
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border-left: 4px solid #3498db;
+        }
+        
+        .author-name {
+            font-size: 1.2rem;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        
+        .author-period {
+            font-style: italic;
+            color: #7f8c8d;
+            margin-bottom: 10px;
+        }
+        
+        /* Стили для страницы "Коллекция" */
+        .quotes-list {
+            margin-top: 20px;
+        }
+        
+        .quote-item {
+            margin-bottom: 20px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border-left: 4px solid #3498db;
+        }
+        
+        .quote-category {
+            display: inline-block;
+            padding: 4px 8px;
+            background: #3498db;
+            color: white;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            margin-bottom: 10px;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+            color: #7f8c8d;
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 600px) {
+            .container {
+                padding: 15px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .quote-text {
+                font-size: 1.2rem;
+            }
+            
+            .nav-menu {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .nav-item {
+                margin: 5px 0;
+                width: 100%;
+            }
+            
+            .nav-link {
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Мудрые мысли</h1>
+            <p class="subtitle">Цитаты, которые вдохновляют и заставляют задуматься</p>
+        </header>
+        
+        <nav>
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="#" class="nav-link active" data-page="home">Главная</a></li>
+                <li class="nav-item"><a href="#" class="nav-link" data-page="about">О цитатах</a></li>
+                <li class="nav-item"><a href="#" class="nav-link" data-page="authors">Авторы</a></li>
+                <li class="nav-item"><a href="#" class="nav-link" data-page="collection">Коллекция</a></li>
+                <li class="nav-item"><a href="#" class="nav-link" data-page="facts">Факты</a></li>
+            </ul>
+        </nav>
+        
+        <!-- Главная страница -->
+        <div id="home" class="page active">
+            <div class="categories">
+                <button class="category-btn active" data-category="all">Все цитаты</button>
+                <button class="category-btn" data-category="wisdom">Мудрость</button>
+                <button class="category-btn" data-category="success">Успех</button>
+                <button class="category-btn" data-category="life">Жизнь</button>
+                <button class="category-btn" data-category="knowledge">Знания</button>
+            </div>
+            
+            <button class="new-quote-btn" id="newQuoteBtn">Новая случайная цитата</button>
+            
+            <div class="quote-container">
+                <div class="quote-text" id="quoteText">
+                    "Единственная настоящая ошибка — не исправлять своих прошлых ошибок."
+                </div>
+                <div class="quote-author" id="quoteAuthor">
+                    Конфуций
+                </div>
+                <div class="author-info" id="authorInfo">
+                    Китайский философ (551-479 до н.э.)
+                </div>
+                <div class="author-details" id="authorDetails">
+                    Конфуций — древний китайский мыслитель, чьи учения оказали глубокое влияние на жизнь Китая и Восточной Азии. Он подчеркивал личную и государственную мораль, правильность социальных отношений и искренность.
+                </div>
+            </div>
+        </div>
+        
+        <!-- Страница "О цитатах" -->
+        <div id="about" class="page">
+            <div class="info-section">
+                <h2>Что такое цитата?</h2>
+                <p>Цитата — это дословная выдержка из какого-либо текста или точная передача чьих-либо слов. Цитаты используются для подтверждения собственных мыслей, придания выразительности речи или просто для передачи мудрости, накопленной человечеством.</p>
+            </div>
+            
+            <div class="info-section">
+                <h2>Зачем нужны цитаты?</h2>
+                <p>Цитаты выполняют несколько важных функций:</p>
+                <ul style="margin-left: 20px; margin-top: 10px;">
+                    <li>Передают мудрость и опыт предыдущих поколений</li>
+                    <li>Помогают выразить сложные мысли более точно</li>
+                    <li>Вдохновляют и мотивируют к действию</li>
+                    <li>Служат отправной точкой для размышлений</li>
+                    <li>Обогащают речь и письмо</li>
+                </ul>
+            </div>
+            
+            <div class="info-section">
+                <h2>Как правильно использовать цитаты</h2>
+                <p>При использовании цитат важно соблюдать несколько правил:</p>
+                <ul style="margin-left: 20px; margin-top: 10px;">
+                    <li>Всегда указывайте автора цитаты</li>
+                    <li>Сохраняйте точность формулировок</li>
+                    <li>Учитывайте контекст, в котором была сказана цитата</li>
+                    <li>Используйте цитаты уместно, чтобы они действительно усиливали вашу мысль</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- Страница "Авторы" -->
+        <div id="authors" class="page">
+            <h2 style="text-align: center; margin-bottom: 20px;">Великие мыслители</h2>
+            <div class="authors-grid" id="authorsGrid">
+                <!-- Авторы будут добавлены через JavaScript -->
+            </div>
+        </div>
+        
+        <!-- Страница "Коллекция" -->
+        <div id="collection" class="page">
+            <h2 style="text-align: center; margin-bottom: 20px;">Коллекция цитат</h2>
+            <div class="quotes-list" id="quotesList">
+                <!-- Цитаты будут добавлены через JavaScript -->
+            </div>
+        </div>
+        
+        <!-- Страница "Факты" -->
+        <div id="facts" class="page">
+            <h2 style="text-align: center; margin-bottom: 20px;">Интересные факты о цитатах</h2>
+            
+            <div class="info-section">
+                <div class="fact-item">
+                    <div class="fact-title">Самая древняя известная цитата</div>
+                    <p>Одна из самых древних известных цитат принадлежит шумерскому правителю Гильгамешу: "Тот, кто видел всё, тому есть что рассказать". Эпос о Гильгамеше датируется примерно 2100 годом до н.э.</p>
+                </div>
+                <div class="fact-item">
+                    <div class="fact-title">Цитаты в современной культуре</div>
+                    <p>Согласно исследованию, цитаты из фильмов и книг составляют около 15% всех публикаций в социальных сетях. Самые цитируемые авторы — Уильям Шекспир и Оскар Уайльд.</p>
+                </div>
+                <div class="fact-item">
+                    <div class="fact-title">Польза цитирования</div>
+                    <p>Психологи утверждают, что запоминание и использование цитат развивает память, улучшает коммуникативные навыки и помогает формулировать собственные мысли более точно и красиво.</p>
+                </div>
+                <div class="fact-item">
+                    <div class="fact-title">Самые цитируемые произведения</div>
+                    <p>Библия является самой цитируемой книгой в мире. За ней следуют произведения Шекспира и "Алиса в Стране чудес" Льюиса Кэрролла.</p>
+                </div>
+                <div class="fact-item">
+                    <div class="fact-title">Цитаты и авторское право</div>
+                    <p>Короткие цитаты обычно не нарушают авторские права, если указывается источник и автор. Однако длинные цитаты или использование в коммерческих целях могут требовать разрешения.</p>
+                </div>
+            </div>
+            
+            <div class="info-section">
+                <h2>О проекте "Мудрые мысли"</h2>
+                <p>Наш сайт собирает и систематизирует мудрые высказывания великих людей разных эпох и культур. Мы верим, что каждая цитата — это концентрация опыта и мудрости, которая может помочь в трудную минуту, вдохновить на свершения или просто заставить задуматься о важном.</p>
+                <p>Все цитаты тщательно проверяются на достоверность и сопровождаются информацией об авторе и контексте высказывания.</p>
+            </div>
+        </div>
+        
+        <footer>
+            <p>© 2023 Мудрые мысли. Все права на цитаты принадлежат их авторам.</p>
+            <p>Сайт создан для вдохновения и размышлений.</p>
+        </footer>
+    </div>
+
+    <script>
+        // База данных цитат
+        const quotes = [
+            {
+                text: "Единственная настоящая ошибка — не исправлять своих прошлых ошибок.",
+                author: "Конфуций",
+                info: "Китайский философ (551-479 до н.э.)",
+                details: "Конфуций — древний китайский мыслитель, чьи учения оказали глубокое влияние на жизнь Китая и Восточной Азии. Он подчеркивал личную и государственную мораль, правильность социальных отношений и искренность.",
+                category: "wisdom"
+            },
+            {
+                text: "Ум заключается не только в знании, но и в умении прилагать знание на деле.",
+                author: "Аристотель",
+                info: "Древнегреческий философ (384-322 до н.э.)",
+                details: "Аристотель — ученик Платона и учитель Александра Македонского. Основал Ликей в Афинах. Его работы охватывают множество предметов, включая физику, биологию, метафизику, логику, этику и политику.",
+                category: "knowledge"
+            },
+            {
+                text: "Счастье — это не что иное, как хорошее здоровье и плохая память.",
+                author: "Альберт Швейцер",
+                info: "Немецко-французский философ, врач (1875-1965)",
+                details: "Альберт Швейцер — лауреат Нобелевской премии мира 1952 года. Известен своей медицинской миссией в Ламбарене (Габон). Разработал философию 'благоговения перед жизнью'.",
+                category: "life"
+            },
+            {
+                text: "Успех — это способность идти от одной неудачи к другой без потери энтузиазма.",
+                author: "Уинстон Черчилль",
+                info: "Британский политик, премьер-министр (1874-1965)",
+                details: "Уинстон Черчилль — один из самых influential политиков XX века. Возглавлял Великобританию во Второй мировой войне. Лауреат Нобелевской премии по литературе 1953 года.",
+                category: "success"
+            },
+            {
+                text: "Мы должны сами верить в то, чему учим наших детей.",
+                author: "Вудро Вильсон",
+                info: "28-й президент США (1856-1924)",
+                details: "Вудро Вильсон — один из ключевых создателей Лиги Наций, предшественницы ООН. Лауреат Нобелевской премии мира 1919 года. Провел значительные реформы в американской банковской системе.",
+                category: "wisdom"
+            },
+            {
+                text: "Целью школы всегда должно быть воспитание гармоничной личности, а не специалиста.",
+                author: "Альберт Эйнштейн",
+                info: "Физик-теоретик, Нобелевский лауреат (1879-1955)",
+                details: "Альберт Эйнштейн — создатель специальной и общей теории относительности, коренным образом изменивших представления о пространстве, времени и гравитации. Лауреат Нобелевской премии по физике 1921 года.",
+                category: "knowledge"
+            },
+            {
+                text: "Великие умы обсуждают идеи, средние умы обсуждают события, маленькие умы обсуждают людей.",
+                author: "Элеонора Рузвельт",
+                info: "Активистка, первая леди США (1884-1962)",
+                details: "Элеонора Рузвельт — одна из самых влиятельных первых леди в истории США. Играла ключевую роль в создании Всеобщей декларации прав человека ООН. Активно боролась за гражданские права.",
+                category: "wisdom"
+            },
+            {
+                text: "Лучшая месть — огромный успех.",
+                author: "Фрэнк Синатра",
+                info: "Американский певец и актёр (1915-1998)",
+                details: "Фрэнк Синатра — один из самых популярных исполнителей в истории американской музыки, обладатель 11 премий 'Грэмми'. Снялся в более чем 60 фильмах, получил 'Оскар' за роль в 'Отныне и во веки веков'.",
+                category: "success"
+            },
+            {
+                text: "Жизнь — это то, что происходит с нами, пока мы строим другие планы.",
+                author: "Джон Леннон",
+                info: "Британский музыкант, участник The Beatles (1940-1980)",
+                details: "Джон Леннон — один из основателей группы The Beatles, оказавшей огромное влияние на развитие популярной музыки. Активный участник движения за мир. Автор многочисленных песен, ставших классикой.",
+                category: "life"
+            },
+            {
+                text: "Знание — это сокровище, которое повсюду следует за тем, кто им обладает.",
+                author: "Китайская пословица",
+                info: "Традиционная китайская мудрость",
+                details: "Китайские пословицы отражают многовековую мудрость китайской цивилизации. Они передаются из поколения в поколение и содержат практические советы для повседневной жизни.",
+                category: "knowledge"
+            }
+        ];
+        
+        // Элементы DOM
+        const quoteText = document.getElementById('quoteText');
+        const quoteAuthor = document.getElementById('quoteAuthor');
+        const authorInfo = document.getElementById('authorInfo');
+        const authorDetails = document.getElementById('authorDetails');
+        const newQuoteBtn = document.getElementById('newQuoteBtn');
+        const categoryBtns = document.querySelectorAll('.category-btn');
+        const navLinks = document.querySelectorAll('.nav-link');
+        const pages = document.querySelectorAll('.page');
+        const authorsGrid = document.getElementById('authorsGrid');
+        const quotesList = document.getElementById('quotesList');
+        
+        let currentCategory = 'all';
+        let filteredQuotes = [...quotes];
+        
+        // Функция для получения случайной цитаты
+        function getRandomQuote() {
+            if (filteredQuotes.length === 0) return;
+            
+            const randomIndex = Math.floor(Math.random() * filteredQuotes.length);
+            const quote = filteredQuotes[randomIndex];
+            
+            quoteText.textContent = `"${quote.text}"`;
+            quoteAuthor.textContent = quote.author;
+            authorInfo.textContent = quote.info;
+            authorDetails.textContent = quote.details;
+        }
+        
+        // Функция для фильтрации цитат по категории
+        function filterQuotes(category) {
+            currentCategory = category;
+            
+            if (category === 'all') {
+                filteredQuotes = [...quotes];
+            } else {
+                filteredQuotes = quotes.filter(quote => quote.category === category);
+            }
+            
+            getRandomQuote();
+        }
+        
+        // Функция для переключения страниц
+        function switchPage(pageId) {
+            // Скрыть все страницы
+            pages.forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Показать выбранную страницу
+            document.getElementById(pageId).classList.add('active');
+            
+            // Обновить активную ссылку в навигации
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.dataset.page === pageId) {
+                    link.classList.add('active');
+                }
+            });
+            
+            // Если переключились на страницу авторов или коллекции, обновить содержимое
+            if (pageId === 'authors') {
+                renderAuthors();
+            } else if (pageId === 'collection') {
+                renderQuotesCollection();
+            }
+        }
+        
+        // Функция для отображения авторов
+        function renderAuthors() {
+            // Получить уникальных авторов
+            const authorsMap = new Map();
+            quotes.forEach(quote => {
+                if (!authorsMap.has(quote.author)) {
+                    authorsMap.set(quote.author, {
+                        name: quote.author,
+                        info: quote.info,
+                        details: quote.details
+                    });
+                }
+            });
+            
+            const uniqueAuthors = Array.from(authorsMap.values());
+            
+            // Очистить контейнер
+            authorsGrid.innerHTML = '';
+            
+            // Добавить авторов в сетку
+            uniqueAuthors.forEach(author => {
+                const authorCard = document.createElement('div');
+                authorCard.className = 'author-card';
+                
+                authorCard.innerHTML = `
+                    <div class="author-name">${author.name}</div>
+                    <div class="author-period">${author.info}</div>
+                    <div class="author-details">${author.details}</div>
+                `;
+                
+                authorsGrid.appendChild(authorCard);
+            });
+        }
+        
+        // Функция для отображения коллекции цитат
+        function renderQuotesCollection() {
+            // Очистить контейнер
+            quotesList.innerHTML = '';
+            
+            // Добавить все цитаты
+            quotes.forEach(quote => {
+                const quoteItem = document.createElement('div');
+                quoteItem.className = 'quote-item';
+                
+                // Определить название категории
+                let categoryName = '';
+                switch(quote.category) {
+                    case 'wisdom': categoryName = 'Мудрость'; break;
+                    case 'success': categoryName = 'Успех'; break;
+                    case 'life': categoryName = 'Жизнь'; break;
+                    case 'knowledge': categoryName = 'Знания'; break;
+                }
+                
+                quoteItem.innerHTML = `
+                    <div class="quote-category">${categoryName}</div>
+                    <div class="quote-text">"${quote.text}"</div>
+                    <div class="quote-author">${quote.author}</div>
+                    <div class="author-info">${quote.info}</div>
+                `;
+                
+                quotesList.appendChild(quoteItem);
+            });
+        }
+        
+        // Обработчики событий
+        newQuoteBtn.addEventListener('click', getRandomQuote);
+        
+        categoryBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                categoryBtns.forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                filterQuotes(this.dataset.category);
+            });
+        });
+        
+        navLinks.forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                switchPage(this.dataset.page);
+            });
+        });
+        
+        // Инициализация
+        getRandomQuote();
+    </script>
+</body>
+</html>
